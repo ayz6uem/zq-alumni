@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zq.alumni.dao.mapper.EducationHistoryMapper">
+
+    <select id="selectByAlumniId" resultType="com.zq.alumni.entity.EducationHistory">
+        SELECT * FROM education_history 
+        WHERE alumni_id = #{alumniId}
+        AND deleted = 0
+        ORDER BY enrollment_year DESC
+    </select>
+
+    <delete id="deleteByAlumniId">
+        UPDATE education_history SET deleted = 1 WHERE alumni_id = #{alumniId}
+    </delete>
+</mapper>

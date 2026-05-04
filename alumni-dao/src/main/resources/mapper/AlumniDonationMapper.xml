@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zq.alumni.dao.mapper.AlumniDonationMapper">
+
+    <select id="selectByAlumniId" resultType="com.zq.alumni.entity.AlumniDonation">
+        SELECT * FROM alumni_donation 
+        WHERE alumni_id = #{alumniId}
+        AND deleted = 0
+        ORDER BY donated_at DESC
+    </select>
+
+    <select id="selectDonationLeaderboard" resultType="com.zq.alumni.entity.AlumniDonation">
+        SELECT alumni_id, SUM(amount) as amount
+        FROM alumni_donation
+        WHERE status = 'CONFIRMED'
+        AND deleted = 0
+        <if test="year != null">
+            AND YEAR(donated_at) = #{year}
+        </if>
+        GROUP BY alumni_id
+        ORDER BY amount DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="sumTotalDonations" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(amount), 0) 
+        FROM alumni_donation 
+        WHERE status = 'CONFIRMED'
+        AND deleted = 0
+    </select>
+
+    <select id="sumYearlyDonations" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(amount), 0) 
+        FROM alumni_donation 
+        WHERE status = 'CONFIRMED'
+        AND YEAR(donated_at) = #{year}
+        AND deleted = 0
+    </select>
+</mapper>
